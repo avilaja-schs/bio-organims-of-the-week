@@ -103,6 +103,7 @@
 </head>
 <body>
 
+
 <div id="stage">
 
   <div class="top">
@@ -131,6 +132,7 @@
 
   <div class="bottom">
     <div class="controls">
+      <button id="site-back" type="button" aria-label="Back to Mr. Avila's science site">← Back</button>
       <button class="primary" onclick="showCurrent()">This week</button>
       <button onclick="randomize()">Another organism</button>
       <button onclick="copySlide()">Copy slide</button>
@@ -374,6 +376,13 @@ async function downloadSlide() {
 }
 
 init();
+</script>
+<script>
+/* BACK BUTTON v1: came from the class site? go back to that page (Biology / Marine Biology). Otherwise open the home page. */
+document.getElementById("site-back").addEventListener("click", function(){
+  try { if (document.referrer && new URL(document.referrer).host === location.host && history.length > 1) { history.back(); return; } } catch (x) {}
+  location.href = "https://avilaja-schs.github.io/";
+});
 </script>
 </body>
 </html>
